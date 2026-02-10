@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'>
+    <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+    <link href='https://plus.google.com/103719245554204460362' rel='publisher'>
+    <title>JavaScript Async/Await Best Practices - Siddick</title>
+    <link href='../assets/application.css' rel='stylesheet'>
+    <!--[if lt IE 9]>
+      <script src='http://html5shiv.googlecode.com/svn/trunk/html5.js' type='text/javascript'>
+    <![endif]-->
+  </head>
+  <body>
+    <div class='container'>
+      <div class='row'>
+        <div class='col-sm-11'>
+          <div id='content'>
+            <header class='page-header'>
+              <h1>
+                <span class='fa fa-code pull-right'></span>
+                JavaScript Async/Await Best Practices
+              </h1>
+            </header>
+            <article>
+              <p>Async/await makes asynchronous code look and behave more like synchronous code, making it easier to read and maintain.</p>
+
+              <h3>Basic Async Function</h3>
+              <div class="language-javascript highlighter-coderay"><div class="CodeRay">
+                <div class="code"><pre><span class="keyword">async</span> <span class="keyword">function</span> <span class="function">fetchData</span>() {
+  <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(<span class="string"><span class="delimiter">'</span><span class="content">https://api.example.com/data</span><span class="delimiter">'</span></span>);
+  <span class="keyword">const</span> data = <span class="keyword">await</span> response.json();
+  <span class="keyword">return</span> data;
+}</pre></div>
+              </div>
+              </div>
+
+              <h3>Error Handling</h3>
+              <div class="language-javascript highlighter-coderay"><div class="CodeRay">
+                <div class="code"><pre><span class="keyword">async</span> <span class="keyword">function</span> <span class="function">fetchWithErrorHandling</span>() {
+  <span class="keyword">try</span> {
+    <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(<span class="string"><span class="delimiter">'</span><span class="content">https://api.example.com/data</span><span class="delimiter">'</span></span>);
+    <span class="keyword">const</span> data = <span class="keyword">await</span> response.json();
+    <span class="keyword">return</span> data;
+  } <span class="keyword">catch</span> (error) {
+    console.error(<span class="string"><span class="delimiter">'</span><span class="content">Error fetching data:</span><span class="delimiter">'</span></span>, error);
+    <span class="keyword">throw</span> error;
+  }
+}</pre></div>
+              </div>
+              </div>
+
+              <h3>Parallel Execution</h3>
+              <div class="language-javascript highlighter-coderay"><div class="CodeRay">
+                <div class="code"><pre><span class="keyword">async</span> <span class="keyword">function</span> <span class="function">fetchMultiple</span>() {
+  <span class="keyword">const</span> [users, posts, comments] = <span class="keyword">await</span> Promise.all([
+    fetch(<span class="string"><span class="delimiter">'</span><span class="content">/api/users</span><span class="delimiter">'</span></span>).then(<span class="predefined-constant">r</span> =&gt; <span class="predefined-constant">r</span>.json()),
+    fetch(<span class="string"><span class="delimiter">'</span><span class="content">/api/posts</span><span class="delimiter">'</span></span>).then(<span class="predefined-constant">r</span> =&gt; <span class="predefined-constant">r</span>.json()),
+    fetch(<span class="string"><span class="delimiter">'</span><span class="content">/api/comments</span><span class="delimiter">'</span></span>).then(<span class="predefined-constant">r</span> =&gt; <span class="predefined-constant">r</span>.json())
+  ]);
+  <span class="keyword">return</span> { users, posts, comments };
+}</pre></div>
+              </div>
+              </div>
+            </article>
+            <div class="fb-comments" data-width="700" data-href="http://siddick.com/async-await-javascript/"></div>
+            <div id='fb-root'></div>
+            <script id='facebook-jssdk' src='http://connect.facebook.net/en_US/all.js#xfbml=1&amp;appId=369626729746568'></script>
+          </div>
+        </div>
+        <div class='col-sm-1'>
+          <div class='social-icons affix affix-top'>
+            <div class='row'>
+              <a class='col-sm-12' href='/'>
+                <i class='fa fa-home'></i>
+              </a>
+            </div>
+          </div>
+          <div class='social-icons affix affix-bottom'>
+            <div class='row'>
+              <a class='col-sm-12' href='https://github.com/siddick'>
+                <span class='fa fa-github'></span>
+              </a>
+              <a class='col-sm-12' href='https://twitter.com/2siddick'>
+                <span class='fa fa-twitter'></span>
+              </a>
+              <a class='col-sm-12' href='http://www.facebook.com/siddick'>
+                <span class='fa fa-facebook'></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-16128639-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+    </script>
+  </body>
+</html>

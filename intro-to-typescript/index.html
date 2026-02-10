@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'>
+    <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+    <link href='https://plus.google.com/103719245554204460362' rel='publisher'>
+    <title>Introduction to TypeScript - Siddick</title>
+    <link href='../assets/application.css' rel='stylesheet'>
+    <!--[if lt IE 9]>
+      <script src='http://html5shiv.googlecode.com/svn/trunk/html5.js' type='text/javascript'>
+    <![endif]-->
+  </head>
+  <body>
+    <div class='container'>
+      <div class='row'>
+        <div class='col-sm-11'>
+          <div id='content'>
+            <header class='page-header'>
+              <h1>
+                <span class='fa fa-file-code-o pull-right'></span>
+                Introduction to TypeScript
+              </h1>
+            </header>
+            <article>
+              <p>TypeScript is a typed superset of JavaScript that compiles to plain JavaScript, adding static type checking.</p>
+
+              <h3>Installation</h3>
+              <div class="CodeRay">
+                <div class="code"><pre>npm install -g typescript</pre></div>
+              </div>
+
+              <h3>Basic Types</h3>
+              <div class="language-typescript highlighter-coderay"><div class="CodeRay">
+                <div class="code"><pre><span class="keyword">let</span> name: <span class="predefined-type">string</span> = <span class="string"><span class="delimiter">"</span><span class="content">John</span><span class="delimiter">"</span></span>;
+<span class="keyword">let</span> age: <span class="predefined-type">number</span> = <span class="integer">30</span>;
+<span class="keyword">let</span> isActive: <span class="predefined-type">boolean</span> = <span class="predefined-constant">true</span>;
+<span class="keyword">let</span> numbers: <span class="predefined-type">number</span>[] = [<span class="integer">1</span>, <span class="integer">2</span>, <span class="integer">3</span>];</pre></div>
+              </div>
+              </div>
+
+              <h3>Interfaces</h3>
+              <div class="language-typescript highlighter-coderay"><div class="CodeRay">
+                <div class="code"><pre><span class="keyword">interface</span> User {
+  <span class="key">id</span>: <span class="predefined-type">number</span>;
+  <span class="key">name</span>: <span class="predefined-type">string</span>;
+  <span class="key">email</span>: <span class="predefined-type">string</span>;
+}
+
+<span class="keyword">function</span> <span class="function">greetUser</span>(user: User): <span class="predefined-type">string</span> {
+  <span class="keyword">return</span> <span class="string"><span class="delimiter">`</span><span class="content">Hello, </span><span class="inline"><span class="inline-delimiter">${</span>user.name<span class="inline-delimiter">}</span></span><span class="delimiter">`</span></span>;
+}</pre></div>
+              </div>
+              </div>
+
+              <h3>Compile TypeScript</h3>
+              <div class="CodeRay">
+                <div class="code"><pre>tsc app.ts</pre></div>
+              </div>
+
+              <p>TypeScript helps catch errors early and improves code maintainability with better tooling support.</p>
+            </article>
+            <div class="fb-comments" data-width="700" data-href="http://siddick.com/intro-to-typescript/"></div>
+            <div id='fb-root'></div>
+            <script id='facebook-jssdk' src='http://connect.facebook.net/en_US/all.js#xfbml=1&amp;appId=369626729746568'></script>
+          </div>
+        </div>
+        <div class='col-sm-1'>
+          <div class='social-icons affix affix-top'>
+            <div class='row'>
+              <a class='col-sm-12' href='/'>
+                <i class='fa fa-home'></i>
+              </a>
+            </div>
+          </div>
+          <div class='social-icons affix affix-bottom'>
+            <div class='row'>
+              <a class='col-sm-12' href='https://github.com/siddick'>
+                <span class='fa fa-github'></span>
+              </a>
+              <a class='col-sm-12' href='https://twitter.com/2siddick'>
+                <span class='fa fa-twitter'></span>
+              </a>
+              <a class='col-sm-12' href='http://www.facebook.com/siddick'>
+                <span class='fa fa-facebook'></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-16128639-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+    </script>
+  </body>
+</html>

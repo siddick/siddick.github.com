@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'>
+    <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+    <link href='https://plus.google.com/103719245554204460362' rel='publisher'>
+    <title>Understanding CSS Grid Layout - Siddick</title>
+    <link href='../assets/application.css' rel='stylesheet'>
+    <!--[if lt IE 9]>
+      <script src='http://html5shiv.googlecode.com/svn/trunk/html5.js' type='text/javascript'>
+    <![endif]-->
+  </head>
+  <body>
+    <div class='container'>
+      <div class='row'>
+        <div class='col-sm-11'>
+          <div id='content'>
+            <header class='page-header'>
+              <h1>
+                <span class='fa fa-th pull-right'></span>
+                Understanding CSS Grid Layout
+              </h1>
+            </header>
+            <article>
+              <p>CSS Grid is a powerful layout system that allows you to create complex, responsive web layouts with ease.</p>
+
+              <h3>Basic Grid Setup</h3>
+              <div class="language-css highlighter-coderay"><div class="CodeRay">
+                <div class="code"><pre><span class="class">.container</span> {
+  <span class="key">display</span>: <span class="value">grid</span>;
+  <span class="key">grid-template-columns</span>: <span class="value">repeat(3, 1fr)</span>;
+  <span class="key">gap</span>: <span class="value">20px</span>;
+}</pre></div>
+              </div>
+              </div>
+
+              <h3>Grid Areas</h3>
+              <p>Define grid areas to create complex layouts:</p>
+              <div class="language-css highlighter-coderay"><div class="CodeRay">
+                <div class="code"><pre><span class="class">.container</span> {
+  <span class="key">display</span>: <span class="value">grid</span>;
+  <span class="key">grid-template-areas</span>:
+    <span class="string">"header header header"</span>
+    <span class="string">"sidebar content content"</span>
+    <span class="string">"footer footer footer"</span>;
+}</pre></div>
+              </div>
+              </div>
+
+              <p>CSS Grid makes creating responsive layouts much simpler and more intuitive than traditional methods.</p>
+            </article>
+            <div class="fb-comments" data-width="700" data-href="http://siddick.com/css-grid-layout/"></div>
+            <div id='fb-root'></div>
+            <script id='facebook-jssdk' src='http://connect.facebook.net/en_US/all.js#xfbml=1&amp;appId=369626729746568'></script>
+          </div>
+        </div>
+        <div class='col-sm-1'>
+          <div class='social-icons affix affix-top'>
+            <div class='row'>
+              <a class='col-sm-12' href='/'>
+                <i class='fa fa-home'></i>
+              </a>
+            </div>
+          </div>
+          <div class='social-icons affix affix-bottom'>
+            <div class='row'>
+              <a class='col-sm-12' href='https://github.com/siddick'>
+                <span class='fa fa-github'></span>
+              </a>
+              <a class='col-sm-12' href='https://twitter.com/2siddick'>
+                <span class='fa fa-twitter'></span>
+              </a>
+              <a class='col-sm-12' href='http://www.facebook.com/siddick'>
+                <span class='fa fa-facebook'></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-16128639-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+    </script>
+  </body>
+</html>

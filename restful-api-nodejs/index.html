@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'>
+    <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+    <link href='https://plus.google.com/103719245554204460362' rel='publisher'>
+    <title>Building RESTful APIs with Node.js - Siddick</title>
+    <link href='../assets/application.css' rel='stylesheet'>
+    <!--[if lt IE 9]>
+      <script src='http://html5shiv.googlecode.com/svn/trunk/html5.js' type='text/javascript'>
+    <![endif]-->
+  </head>
+  <body>
+    <div class='container'>
+      <div class='row'>
+        <div class='col-sm-11'>
+          <div id='content'>
+            <header class='page-header'>
+              <h1>
+                <span class='fa fa-server pull-right'></span>
+                Building RESTful APIs with Node.js
+              </h1>
+            </header>
+            <article>
+              <p>Building RESTful APIs with Node.js and Express is straightforward and powerful.</p>
+
+              <h3>Setup Express</h3>
+              <div class="CodeRay">
+                <div class="code"><pre>npm install express</pre></div>
+              </div>
+
+              <h3>Basic Server</h3>
+              <div class="language-javascript highlighter-coderay"><div class="CodeRay">
+                <div class="code"><pre><span class="keyword">const</span> express = require(<span class="string"><span class="delimiter">'</span><span class="content">express</span><span class="delimiter">'</span></span>);
+<span class="keyword">const</span> app = express();
+
+app.use(express.json());
+
+<span class="comment">// GET endpoint</span>
+app.get(<span class="string"><span class="delimiter">'</span><span class="content">/api/users</span><span class="delimiter">'</span></span>, (<span class="predefined-constant">req</span>, <span class="predefined-constant">res</span>) =&gt; {
+  <span class="predefined-constant">res</span>.json({ users: [] });
+});
+
+<span class="comment">// POST endpoint</span>
+app.post(<span class="string"><span class="delimiter">'</span><span class="content">/api/users</span><span class="delimiter">'</span></span>, (<span class="predefined-constant">req</span>, <span class="predefined-constant">res</span>) =&gt; {
+  <span class="keyword">const</span> user = <span class="predefined-constant">req</span>.body;
+  <span class="predefined-constant">res</span>.status(<span class="integer">201</span>).json(user);
+});
+
+app.listen(<span class="integer">3000</span>, () =&gt; {
+  console.log(<span class="string"><span class="delimiter">'</span><span class="content">Server running on port 3000</span><span class="delimiter">'</span></span>);
+});</pre></div>
+              </div>
+              </div>
+
+              <h3>REST Principles</h3>
+              <ul>
+                <li>Use HTTP methods correctly (GET, POST, PUT, DELETE)</li>
+                <li>Use proper status codes (200, 201, 404, 500, etc.)</li>
+                <li>Keep endpoints resource-based</li>
+                <li>Version your API</li>
+              </ul>
+            </article>
+            <div class="fb-comments" data-width="700" data-href="http://siddick.com/restful-api-nodejs/"></div>
+            <div id='fb-root'></div>
+            <script id='facebook-jssdk' src='http://connect.facebook.net/en_US/all.js#xfbml=1&amp;appId=369626729746568'></script>
+          </div>
+        </div>
+        <div class='col-sm-1'>
+          <div class='social-icons affix affix-top'>
+            <div class='row'>
+              <a class='col-sm-12' href='/'>
+                <i class='fa fa-home'></i>
+              </a>
+            </div>
+          </div>
+          <div class='social-icons affix affix-bottom'>
+            <div class='row'>
+              <a class='col-sm-12' href='https://github.com/siddick'>
+                <span class='fa fa-github'></span>
+              </a>
+              <a class='col-sm-12' href='https://twitter.com/2siddick'>
+                <span class='fa fa-twitter'></span>
+              </a>
+              <a class='col-sm-12' href='http://www.facebook.com/siddick'>
+                <span class='fa fa-facebook'></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-16128639-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'>
+    <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+    <link href='https://plus.google.com/103719245554204460362' rel='publisher'>
+    <title>Getting Started with Docker - Siddick</title>
+    <link href='../assets/application.css' rel='stylesheet'>
+    <!--[if lt IE 9]>
+      <script src='http://html5shiv.googlecode.com/svn/trunk/html5.js' type='text/javascript'>
+    <![endif]-->
+  </head>
+  <body>
+    <div class='container'>
+      <div class='row'>
+        <div class='col-sm-11'>
+          <div id='content'>
+            <header class='page-header'>
+              <h1>
+                <span class='fa fa-ship pull-right'></span>
+                Getting Started with Docker
+              </h1>
+            </header>
+            <article>
+              <p>Docker is a platform for developing, shipping, and running applications in containers.</p>
+
+              <h3>Installing Docker</h3>
+              <div class="CodeRay">
+                <div class="code"><pre>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh</pre></div>
+              </div>
+
+              <h3>Your First Container</h3>
+              <div class="CodeRay">
+                <div class="code"><pre>docker run hello-world</pre></div>
+              </div>
+
+              <h3>Creating a Dockerfile</h3>
+              <div class="CodeRay">
+                <div class="code"><pre>FROM node:18
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+EXPOSE 3000
+CMD ["npm", "start"]</pre></div>
+              </div>
+
+              <h3>Building and Running</h3>
+              <div class="CodeRay">
+                <div class="code"><pre>docker build -t my-app .
+docker run -p 3000:3000 my-app</pre></div>
+              </div>
+            </article>
+            <div class="fb-comments" data-width="700" data-href="http://siddick.com/docker-getting-started/"></div>
+            <div id='fb-root'></div>
+            <script id='facebook-jssdk' src='http://connect.facebook.net/en_US/all.js#xfbml=1&amp;appId=369626729746568'></script>
+          </div>
+        </div>
+        <div class='col-sm-1'>
+          <div class='social-icons affix affix-top'>
+            <div class='row'>
+              <a class='col-sm-12' href='/'>
+                <i class='fa fa-home'></i>
+              </a>
+            </div>
+          </div>
+          <div class='social-icons affix affix-bottom'>
+            <div class='row'>
+              <a class='col-sm-12' href='https://github.com/siddick'>
+                <span class='fa fa-github'></span>
+              </a>
+              <a class='col-sm-12' href='https://twitter.com/2siddick'>
+                <span class='fa fa-twitter'></span>
+              </a>
+              <a class='col-sm-12' href='http://www.facebook.com/siddick'>
+                <span class='fa fa-facebook'></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-16128639-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+    </script>
+  </body>
+</html>
